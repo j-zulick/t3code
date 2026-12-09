@@ -38,6 +38,23 @@ it("brings references along and leaves written secrets for the user", () => {
   assert.deepStrictEqual(server?.valuesToEnter, ["Authorization header", "X-Key header"]);
 });
 
+it("brings a keyless stdio server from Claude's config across as written", () => {
+  // Crossvet's documented Claude Code entry: a local command, no URL, no key.
+  const [server] = parseClaudeJson(
+    JSON.stringify({ mcpServers: { crossvet: { command: "crossvet", args: ["mcp"] } } }),
+  );
+  assert.strictEqual(server?.name, "crossvet");
+  assert.deepStrictEqual(server?.transport, {
+    type: "stdio",
+    command: "crossvet",
+    args: ["mcp"],
+    env: [],
+  });
+  assert.deepStrictEqual(server?.valuesToEnter, []);
+  assert.deepStrictEqual(server?.dropped, []);
+  assert.strictEqual(server?.disabled, false);
+});
+
 it("reads Codex's passed-through variables and bearer token as references", () => {
   const servers = parseCodexToml(`
 [mcp_servers.notes]

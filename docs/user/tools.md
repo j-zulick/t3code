@@ -35,6 +35,17 @@ works as written. Never put a key or token in this file. Name an environment var
 }
 ```
 
+A local server that needs no key is a command and its arguments. For example, Crossvet's MCP server
+(an unofficial third-party tool, not part of T3 Code) runs as:
+
+```json
+{
+  "mcpServers": {
+    "crossvet": { "command": "crossvet", "args": ["mcp"] }
+  }
+}
+```
+
 T3 Code fills in variables when an agent session starts, from the environment T3 Code runs in. On
 macOS and Linux it also reads them from your login shell, so an `export` in your shell profile works
 for the desktop app too. A server that names a variable that isn't set is left out of the session,
