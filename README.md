@@ -1,10 +1,6 @@
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
-  </a>
-</p>
+# An unofficial fork based on the T3 Code source code
 
-<h1 align="center">T3 Code</h1>
+> This is j-zulick's unofficial fork of [pingdotgg/t3code](https://github.com/pingdotgg/t3code) (MIT). It is not affiliated with or endorsed by T3 or Ping. The `crossvet-mcp-example` branch adds one test and a docs example showing a keyless stdio MCP server entry (used by [Crossvet](https://github.com/j-zulick/crossvet-next)). For the official app and releases, use the upstream repository.
 
 <p align="center">The open-source control plane for coding agents.</p>
 
